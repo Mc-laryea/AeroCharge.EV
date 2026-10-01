@@ -1,0 +1,19 @@
+Parameter,Value,Unit_or_note
+Air density,1.225,kg/m^3
+Prototype mass,12,kg
+Frontal area,0.10,m^2
+Baseline Cd,0.30,dimensionless
+Rolling resistance coefficient,0.015,dimensionless
+Drivetrain efficiency,0.85,fraction
+Auxiliary power,5,W
+Turbine diameter,0.060,m
+Turbine swept area,0.002827,m^2
+Cp,0.30,screening value
+Ct,0.30,screening value
+Gearbox efficiency,0.90,fraction
+Generator efficiency,0.70,fraction
+Rectifier efficiency,0.95,fraction
+Converter efficiency,0.90,fraction
+Battery charging efficiency,0.95,fraction
+Duct loss,0.10,fraction
+Velocity ratio,1.0,local airflow / vehicle speed
