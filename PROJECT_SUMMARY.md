@@ -1,49 +1,78 @@
 # AeroCharge.EV — Project Summary
 
-## Overview
+## Purpose
 
-AeroCharge.EV is an electric-vehicle energy-harvesting concept that investigates whether airflow created around a moving vehicle can be captured and converted into electrical energy to supplement the vehicle's energy system.
+AeroCharge.EV investigates aerodynamic energy recovery for electric vehicles using controlled airflow, a turbine, mechanical gearing, an electrical generator, rectification, MPPT power electronics and vehicle-level energy management.
 
-The concept uses controlled aerodynamic airflow channels integrated into the vehicle body. Air is directed through selected channels containing small turbines coupled to electrical generators. Generated energy is conditioned through power electronics and monitored by an ESP32-based energy-management system.
+The system is intended to recover useful electrical energy only where the recovered energy can justify the aerodynamic/mechanical penalty.
 
-Potential complementary technologies include regenerative braking and solar energy, but the initial investigation focuses on aerodynamic harvesting.
+## Reference architecture
 
-## Central Engineering Question
+Airflow → controlled duct/bypass → turbine → gearbox → generator → rectifier → DC link → INA226 → buck-boost MPPT → charger/BMS → battery.
 
-The project does **not** assume that a turbine in moving air creates free energy. Extracting energy from airflow can introduce additional aerodynamic resistance, which may increase the energy required by the propulsion system.
+ESP32 supervises measurement, MPPT, protection and logging.
 
-The central question is therefore:
+## Reference parameters
 
-> Can AeroCharge.EV recover enough electrical energy from strategically managed airflow to justify the additional aerodynamic losses introduced by the harvesting system?
+- Air density: 1.225 kg/m^3
+- Prototype mass: 12 kg
+- Frontal area: 0.10 m^2
+- Baseline Cd: 0.30
+- Rolling resistance coefficient: 0.015
+- Drivetrain efficiency: 0.85
+- Auxiliary power: 5 W
+- Turbine diameter: 0.060 m
+- Turbine area: 0.002827 m^2
+- Cp: 0.30 screening value
+- Ct: 0.30 screening value
+- Gearbox efficiency: 0.90
+- Generator efficiency: 0.70
+- Rectifier efficiency: 0.95
+- Converter efficiency: 0.90
+- Battery charging efficiency: 0.95
+- V9 duct-loss factor: 0.10
+- V9 velocity ratio: 1.0
 
-### Net Energy Balance
+## Gearbox
 
-**Net Energy Balance = Energy Harvested − Additional Energy Consumed Due to Added Drag**
+G = RPM_g / RPM_t
 
-This quantity will be determined experimentally. A positive turbine output alone is not sufficient evidence of a net benefit.
+RPM_g = G RPM_t
 
-## Initial Prototype
+T_g = eta_gb T_t / G
 
-The first stage will use a small RC vehicle or aerodynamic test platform rather than a full-sized EV. The prototype architecture is:
+The gearbox trades turbine torque for generator speed and introduces losses; it does not create energy.
 
-**Airflow → Controlled duct → Micro turbine → Generator → Rectifier/regulator → Energy storage/load → ESP32 monitoring**
+## MPPT
 
-The ESP32 can monitor turbine voltage, current, electrical power, accumulated harvested energy, vehicle speed, battery conditions and test-state information.
+Initial method: Perturb and Observe.
 
-## Development Direction
+P_k = V_k I_k
 
-Future work may investigate:
+The controller perturbs converter operating point, observes the power response and reverses perturbation when power decreases.
 
-- Variable or actively controlled airflow ducts
-- Multiple aerodynamic harvesting zones
-- Retractable or bypassable turbines
-- CFD-based aerodynamic optimization
-- Pressure and airflow sensing
-- Intelligent energy-management algorithms
-- Integration with regenerative braking
-- Solar-assisted energy supply
-- Full-scale EV aerodynamic testing
+Future method: tip-speed-ratio control:
 
-## Engineering Standard
+lambda = omega_t R / v
 
-AeroCharge.EV will prioritize measurable results, repeatable experiments and transparent energy accounting. The project will distinguish theoretical potential from experimentally demonstrated performance.
+using an experimentally or CFD-derived optimum lambda.
+
+## Instrumentation
+
+Measure turbine RPM, generator RPM, wheel RPM/vehicle speed, generator voltage/current/power, battery voltage/current/power, converter efficiency, temperature, time and test configuration.
+
+INA226 devices are used for voltage/current/power measurement.
+
+## Validation philosophy
+
+Three configurations are essential: baseline vehicle; vehicle + empty duct; vehicle + duct + loaded turbine.
+
+## V9 result
+
+At 50 km/h: harvested battery power about 0.641 W; additional battery penalty about 1.801 W; net battery benefit about -1.160 W; harvest/penalty about 35.6%.
+
+At 415 km/h: harvested battery power about 366.6 W; additional battery penalty about 1.03 kW; net about -663.4 W.
+
+## Current direction
+
+The project should move from arbitrary parameter tuning toward physical airflow architecture: adaptive bypass, cooling/ventilation airflow recovery, pressure-recovery/wake concepts, measured turbine/generator maps and CFD-derived incremental drag.
