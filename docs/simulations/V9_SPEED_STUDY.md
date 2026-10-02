@@ -63,3 +63,20 @@ These values are model-specific and indicate that the current simplified frontal
 ## Required next validation
 
 Use baseline CFD, empty-duct CFD, turbine/actuator-disk CFD, measured turbine RPM, measured generator RPM-voltage-power curves, measured converter efficiency and vehicle energy measurements.
+## Figures
+
+### Power versus vehicle speed
+
+![V9 power versus speed](../../results/figures/AeroChargeEV_V9_power_vs_speed.svg)
+
+### Energy impact per 100 km
+
+![V9 energy impact](../../results/figures/AeroChargeEV_V9_energy_100km.svg)
+
+### Cp/Ct break-even sensitivity
+
+![V9 Cp/Ct sensitivity](../../results/figures/AeroChargeEV_V9_Cp_Ct_sensitivity.svg)
+
+## Earlier model figure
+
+![V7 best instantaneous net power](../../results/figures/AeroChargeEV_V7_best_net_by_speed.svg)
