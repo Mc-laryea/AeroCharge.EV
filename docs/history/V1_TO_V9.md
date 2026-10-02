@@ -1,4 +1,4 @@
-# AeroCharge.EV — Development History V1 to V9
+# AeroCharge.EV — Development History V1 to V10
 
 ## V1 — Concept and research question
 
@@ -93,3 +93,21 @@ These are normalized model results, not actual energy consumption figures for th
 ### Current interpretation
 
 The present frontal-extraction model is penalty-dominated. The next research step is not simply increasing turbine size or speed. It is redesigning the airflow architecture using controlled bypass, already-required EV airflow, pressure recovery/wake concepts and CFD/physical measurements.
+
+## V10 — Coupled aero-mechanical-electrical screening
+
+V10 couples local airflow, turbine tip-speed ratio, gearbox ratio, generator RPM/efficiency, electrical conversion and incremental aerodynamic penalty.
+
+Four architectures were screened: frontal harvesting, adaptive bypass, existing cooling/ventilation airflow, and a simplified wake-associated concept.
+
+The model optimized gear ratio from 1:1 to 6:1 and turbine tip-speed ratio from 1 to 8; bypass fraction was optimized from 0% to 90% for the bypass architecture.
+
+No positive-net configuration was produced under the current assumptions.
+
+The frontal architecture remained strongly penalty-dominated. Adaptive bypass approached zero net impact by reducing harvesting, demonstrating why an EV implementation needs a control strategy that can disengage harvesting when its aerodynamic cost is not justified.
+
+Cooling and wake architectures reduced the penalty compared with frontal harvesting but remained negative under the current simplified coupling assumptions.
+
+V10 therefore changes the research direction from simply maximizing turbine power to minimizing incremental vehicle energy cost while recovering energy from low-penalty or already-required airflow.
+
+The cooling and wake coupling factors, Cp(lambda), Ct(lambda), and generator efficiency map are screening assumptions and must be replaced by CFD, manufacturer data or measurements before any physical conclusion is made.
