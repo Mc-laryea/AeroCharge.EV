@@ -39,6 +39,7 @@ E_net = E_harvested - (E_AeroCharge - E_baseline)
 | V7 | Virtual wind-tunnel/surrogate speed screening |
 | V8/V8.1 | CFD preparation and reference geometry |
 | V9 | Gearbox + power electronics + EV speed-regime study |
+| V10 | Coupled aero-mechanical-electrical architecture screening |
 
 See docs/history/V1_TO_V9.md for the consolidated research record.
 
