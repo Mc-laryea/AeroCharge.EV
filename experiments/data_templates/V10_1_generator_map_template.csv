@@ -1,0 +1,1 @@
+test_id,timestamp,generator_rpm,shaft_torque_Nm,generator_voltage_V,generator_current_A,generator_temperature_C,load_setting,notes

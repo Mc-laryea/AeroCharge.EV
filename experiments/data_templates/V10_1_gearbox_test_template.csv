@@ -1,0 +1,1 @@
+test_id,timestamp,turbine_rpm,turbine_torque_Nm,generator_rpm,generator_torque_Nm,gear_ratio,gearbox_temperature_C,notes

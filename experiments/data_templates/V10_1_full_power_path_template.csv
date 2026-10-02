@@ -1,0 +1,1 @@
+test_id,timestamp,turbine_rpm,generator_rpm,V_generator_V,I_generator_A,V_dc_V,I_dc_A,V_load_V,I_load_A,temperature_C,gear_ratio,mppt_state,notes

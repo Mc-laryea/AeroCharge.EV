@@ -1,0 +1,1 @@
+test_id,timestamp,air_speed_mps,air_density_kg_m3,turbine_rpm,turbine_torque_Nm,generator_rpm,generator_voltage_V,generator_current_A,turbine_temperature_C,gear_ratio,notes
