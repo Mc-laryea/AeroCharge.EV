@@ -54,6 +54,7 @@ Ct = T / (0.5 rho A R v^2)
 | V10.1 | Experimental parameter-identification and physical test rig |
 | V10.3/V10.3B | Coupled turbine/gearbox/generator operating envelope with RPM constraints |
 | V10.4 | Adaptive-bypass controller and harvest-window simulation |
+| V10.5 | Controller comparison, energy-per-km and hysteresis screening |
 
 See docs/history/V1_TO_V9.md for the consolidated V1–V9 research record.
 
@@ -95,6 +96,18 @@ On the existing 121 s drive cycle, the k=0.50 controller produces approximately 
 These values are **screening results, not experimental claims**. The assumed coupling k must eventually be replaced by measured incremental vehicle drag:
 
 Delta F_drag = F_AeroCharge - F_baseline.
+
+## V10.5 controller result
+
+The established 121 s drive cycle covers approximately 0.9028 km.
+
+At k = 0.50, the V10.5 comparison gives approximately:
+
+- always harvest when feasible: +0.001233 Wh net, +0.001366 Wh/km
+- ideal net-positive bypass: +0.001233 Wh net, +0.001366 Wh/km
+- simple 10 mW / 2 s hysteresis: +0.001227 Wh net, +0.001359 Wh/km
+
+The difference is small because the current cycle crosses the positive-net boundary smoothly. Real controller thresholds should therefore be based on measured incremental drag and include only enough margin to avoid measurement noise and rapid switching.
 
 ## Reference parameters
 
