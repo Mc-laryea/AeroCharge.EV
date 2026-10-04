@@ -2,7 +2,7 @@
 
 A research and development project investigating controlled aerodynamic energy recovery for electric vehicles (EVs).
 
-AeroCharge.EV uses an airflow duct, turbine, gearbox, generator and power electronics/MPPT system to investigate whether useful electrical energy can be recovered without consuming more propulsion energy through added aerodynamic drag than the system recovers.
+AeroCharge.EV uses an airflow duct, turbine, gearbox and generator with power electronics/MPPT to investigate whether useful electrical energy can be recovered without consuming more propulsion energy through added aerodynamic drag than the system recovers.
 
 > AeroCharge.EV is not treated as a perpetual-motion or free-energy system. The central engineering metric is net vehicle energy balance.
 
@@ -18,15 +18,27 @@ P_air = 1/2 rho A v^3
 
 P_t = 1/2 rho A v^3 Cp
 
+RPM_g = G RPM_t
+
 P_battery = P_t eta_gb eta_g eta_rect eta_conv eta_charge
 
 F_drag = 1/2 rho Cd Af v^2
 
 Delta F_drag = F_AeroCharge - F_baseline
 
-E_net = E_harvested - (E_AeroCharge - E_baseline)
+P_net = P_battery - Delta F_drag v
 
-## V1–V9
+For turbine characterization, keep the coefficients distinct:
+
+Cp = lambda Cq
+
+Cq = Cp / lambda
+
+Ct = T / (0.5 rho A R v^2)
+
+**Ct is not Cp/lambda.** Ct is the axial/thrust coefficient; Cq is the torque coefficient.
+
+## Version history
 
 | Version | Milestone |
 |---|---|
@@ -39,9 +51,50 @@ E_net = E_harvested - (E_AeroCharge - E_baseline)
 | V7 | Virtual wind-tunnel/surrogate speed screening |
 | V8/V8.1 | CFD preparation and reference geometry |
 | V9 | Gearbox + power electronics + EV speed-regime study |
-| V10 | Coupled aero-mechanical-electrical architecture screening |
+| V10.1 | Experimental parameter-identification and physical test rig |
+| V10.3/V10.3B | Coupled turbine/gearbox/generator operating envelope with RPM constraints |
+| V10.4 | Adaptive-bypass controller and harvest-window simulation |
 
-See docs/history/V1_TO_V9.md for the consolidated research record.
+See docs/history/V1_TO_V9.md for the consolidated V1–V9 research record.
+
+## V10.3B current finding
+
+The original 60 mm turbine is promising only in a limited low-to-medium-speed region under the present screening assumptions.
+
+At 50 km/h, the constrained 60 mm case gives approximately:
+
+- lambda ≈ 5.38
+- turbine RPM ≈ 23,763 rpm
+- gearbox ratio G ≈ 0.45
+- generator RPM ≈ 10,693 rpm
+- battery-side power ≈ 0.758 W
+- break-even aerodynamic coupling k ≈ 0.570
+- net power at k=0.5 ≈ +0.093 W
+
+At higher speeds the 60 mm rotor must leave its efficient lambda region to respect the 30,000 RPM turbine limit, and net performance becomes strongly negative.
+
+The V10.3B model therefore supports adaptive bypass rather than forcing continuous turbine operation.
+
+## V10.4 adaptive-bypass finding
+
+The controller harvests only when the predicted net power is positive and bypasses the turbine otherwise.
+
+For the 60 mm turbine:
+
+| Assumed aerodynamic coupling k | Harvest window |
+|---:|---:|
+| 0.30 | 20–100 km/h |
+| 0.40 | 20–85 km/h |
+| 0.50 | 20–75 km/h |
+| 0.55 | 20–65 km/h |
+| 0.57 | 20–60 km/h |
+| ≥0.60 | no positive harvesting region |
+
+On the existing 121 s drive cycle, the k=0.50 controller produces approximately 0.00999 Wh harvested, 0.00875 Wh aerodynamic penalty and +0.00123 Wh net under the surrogate model.
+
+These values are **screening results, not experimental claims**. The assumed coupling k must eventually be replaced by measured incremental vehicle drag:
+
+Delta F_drag = F_AeroCharge - F_baseline.
 
 ## Reference parameters
 
@@ -54,28 +107,24 @@ See docs/history/V1_TO_V9.md for the consolidated research record.
 - auxiliary power = 5 W
 - turbine diameter = 60 mm
 - turbine swept area = 0.002827 m^2
-- Cp screening value = 0.30
-- Ct screening value = 0.30
 - gearbox efficiency = 0.90
-- generator efficiency = 0.70
+- generator efficiency is modeled as RPM/load dependent in V10
 - rectifier efficiency = 0.95
 - converter efficiency = 0.90
 - battery charging efficiency = 0.95
 
-## Current conclusion
+## Current research direction
 
-V9 shows that, under the present simplified assumptions, a frontal 60 mm turbine does not recover enough battery energy to compensate for its modeled added aerodynamic penalty.
+The immediate objective is not maximum generator wattage. It is to determine whether an airflow architecture can produce useful energy with sufficiently low incremental vehicle drag.
 
-This is a baseline, not a final rejection of the project. The next research direction is controlled/bypass airflow, airflow already required by the EV, pressure-recovery/wake harvesting, measured turbine/generator maps, CFD-derived drag and adaptive energy management.
+The next validation priorities are:
 
-## Simulation stack
-
-- Python: vehicle/aerodynamic/energy models
-- FreeCAD/OpenSCAD: geometry
-- OpenFOAM or cloud CFD: airflow/drag/duct investigation
-- Wokwi/PlatformIO: ESP32 control and instrumentation
-- LTspice/MATLAB/Simulink: power-electronics and battery modeling
-- physical RC platform: validation
+1. measured Cp(lambda) and Ct(lambda)
+2. measured gearbox efficiency
+3. measured generator efficiency map
+4. measured duct/turbine incremental drag
+5. adaptive-bypass thresholds based on measured data
+6. complete RC-vehicle energy-per-distance comparison
 
 SimScale was explored during CFD preparation but is currently paused.
 
