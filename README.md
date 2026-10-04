@@ -144,3 +144,27 @@ SimScale was explored during CFD preparation but is currently paused.
 ## Engineering principle
 
 AeroCharge.EV should be judged by net vehicle energy, not generator wattage alone.
+
+
+## V10.3B–V10.5 figures and data
+
+Graph sources are stored as lightweight SVG figures under `docs/figures/`. The corresponding CSV results are stored under `experiments/data_templates/`.
+
+### Figures
+
+- `docs/figures/V10_3B_60mm_net_power.svg`
+- `docs/figures/V10_3B_60mm_rpm.svg`
+- `docs/figures/V10_3B_best_net_power.svg`
+- `docs/figures/V10_3B_selected_diameter.svg`
+- `docs/figures/V10_3B_size_frontier_50kmh.svg`
+- `docs/figures/V10_4_adaptive_bypass.svg`
+- `docs/figures/V10_4_harvest_window.svg`
+- `docs/figures/V10_5_controller_comparison.svg`
+
+### Data
+
+V10.3B–V10.5 CSV outputs include the 60 mm speed envelope, constrained operating-point summaries, break-even-k screening, the 50 km/h turbine-size frontier, adaptive-bypass windows, the V10.4 controller trace, drive-cycle totals, controller comparison, and hysteresis screening.
+
+The very large intermediate V10.3B constrained grid (~193 MB) is intentionally not committed as a monolithic CSV. The selected operating-point and frontier CSVs preserve the engineering results needed for review while keeping the repository practical.
+
+All V10.3B–V10.5 figures and CSVs remain **screening outputs, not experimental measurements**. The final model must replace assumed aerodynamic coupling with measured incremental drag and measured turbine/generator maps.
