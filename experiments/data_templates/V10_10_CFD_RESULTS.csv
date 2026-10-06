@@ -1,0 +1,6 @@
+case_id,configuration,speed_kmh,velocity_ms,rho_kg_m3,cd,drag_force_N,inlet_pressure_Pa,outlet_pressure_Pa,pressure_recovery,mass_flow_kg_s,turbine_thrust_N,turbine_torque_Nm,turbine_rpm,mechanical_power_W,electrical_power_W,incremental_force_N,net_power_W,notes
+V10_10_001,baseline,50,13.8889,1.225,,,,,,,,,,,,,,
+V10_10_002,duct_only,50,13.8889,1.225,,,,,,,,,,,,,,
+V10_10_003,actuator_disk,50,13.8889,1.225,,,,,,,,,,,,,,
+V10_10_004,detailed_rotor,50,13.8889,1.225,,,,,,,,,,,,,,
+V10_10_005,bypass,50,13.8889,1.225,,,,,,,,,,,,,,
