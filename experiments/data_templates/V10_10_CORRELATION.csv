@@ -1,0 +1,6 @@
+speed_kmh,configuration,quantity,cfd_value,test_value,absolute_error_percent,signed_error_percent,units,notes
+50,detailed_rotor,RPM,,,,rpm,
+50,detailed_rotor,electrical_power,,,,W,
+50,detailed_rotor,drag_force,,,,N,
+50,detailed_rotor,incremental_force,,,,N,
+50,detailed_rotor,net_power,,,,W,
